@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        label {
+            display: inline-block;
+        }
+        div#complicado{
+            display: flex;
+            justify-content: left;
+            align-items: center;
+
+        }
+        #jogada1{
+            display: inline-block;
+            border-Radius: 20%;
+        }
+        #jogada2{
+            display: inline-block;
+            border-Radius: 20%;
+        }
+        h1#Resultado{
+            margin-left: 20px;
+            -webkit-text-stroke: 1px black;
+            font-size: 500%;
+            display: inline-block;
+        }
+        span{
+            font-size: 1.5em;     
+            font-weight: bold;    
+            display: inline-block;
+            margin: 0.83em 0;
+        }
+        span#span1{
+            margin-left: 45px;
+            margin-right: 210px;
+        }
+        img {
+            border: 10px solid black;
+            border-radius: 20%;
+            height: 200px;
+            width: 200px;
+           margin: 25px;
+        }
+        label {
+            font-size: xx-large;
+            position: relative;
+        }
+        table {
+            width: 400px;       
+            font-size: xx-large;
+            text-align: center; 
+            margin-top: 20px;
+        }
+        img:hover {
+            transform: scale(1.1);
+            transition: 0.3s;
+        }
+    </style>
+
+    <h1>Jogo "Pedra, papel e tesoura"</h1>
+    <h2>Escolha sua jogada</h2>
+    <img src="icons/pedra.jpeg" alt="" id="pedra" onclick="JogarPedra();">
+    <img src="icons/papel.jpeg" alt="" id="papel" onclick="JogarPapel();">
+    <img src="icons/tesoura.jpeg" alt="" id="tesoura" onclick="JogarTesoura();">
+
+   <div>
+       <span id="span1">sua Jogada</span> <span>Jogada do computador</span>
+   </div>
+   
+    <div id="complicado">
+        <img src="icons/interrogacao.png" alt="" id="jogada1"> <label for="">X</label> <img src="icons/interrogacao.png" alt="" id="jogada2">
+        <h1 id="Resultado"></h1>
+    </div>
+
+
+    <table border="1">
+        <tr>
+            <th colspan="2">Placar</th>
+        </tr>
+        <tr>
+            <th>Você</th>
+            <th>Computador</th>
+        </tr>
+        <tr>
+            <th id="pontos1">00</th>
+            <th id="pontos2">00</th>
+        </tr>
+    </table>
+    
+    <script>
+
+        let jogada1 = document.getElementById("jogada1");
+        let jogada2 = document.getElementById("jogada2");
+
+        let PontuacaoPessoa = document.getElementById("pontos1")
+        let PontuacaoPC = document.getElementById("pontos2")
+
+        
+        function sortear(n) {    
+            
+            if (n == 0) {
+                jogada2.src = "icons/pedra.jpeg"
+            } else if (n == 1) {
+                jogada2.src = "icons/papel.jpeg"
+            } else {
+                jogada2.src = "icons/tesoura.jpeg"
+            }
+
+        }
+
+        function JogarPedra(){
+            let n = Math.trunc(Math.random() * 3);
+            sortear(n)
+            jogada1.src = "icons/pedra.jpeg"
+            if(n == 0){
+                document.getElementById("Resultado").innerHTML = "Empate"
+                document.getElementById("Resultado").style.color = "yellow"
+
+
+                jogada1.style.border = "10px solid yellow"
+                jogada2.style.border = "10px solid yellow"
+            }
+            else if (n == 1){
+                document.getElementById("Resultado").innerHTML = "Derrota"
+                document.getElementById("Resultado").style.color = "red"
+                PontuacaoPC.innerText = String(parseInt(PontuacaoPC.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid red"
+                jogada2.style.border = "10px solid green"
+            }
+            else{
+                document.getElementById("Resultado").innerHTML = "Vitória"
+                document.getElementById("Resultado").style.color = "green"
+                PontuacaoPessoa.innerText = String(parseInt(PontuacaoPessoa.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid green"
+                jogada2.style.border = "10px solid red"
+            }
+        }
+        function JogarPapel(){
+            let n = Math.trunc(Math.random() * 3);
+            sortear(n)
+            jogada1.src = "icons/papel.jpeg"
+            if(n == 0){
+                document.getElementById("Resultado").innerHTML = "Vitória"
+                document.getElementById("Resultado").style.color = "green"
+                PontuacaoPessoa.innerText = String(parseInt(PontuacaoPessoa.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid green"
+                jogada2.style.border = "10px solid red"
+            }
+            else if (n == 1){
+                document.getElementById("Resultado").innerHTML = "Empate"
+                document.getElementById("Resultado").style.color = "yellow"
+                jogada1.style.border = "10px solid yellow"
+                jogada2.style.border = "10px solid yellow"
+            }
+            else{
+                document.getElementById("Resultado").innerHTML = "Derrota"
+                document.getElementById("Resultado").style.color = "red"
+                PontuacaoPC.innerText = String(parseInt(PontuacaoPC.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid red"
+                jogada2.style.border = "10px solid green"
+            }
+        }
+        function JogarTesoura(){
+            let n = Math.trunc(Math.random() * 3);
+            sortear(n)
+            jogada1.src = "icons/tesoura.jpeg"
+            if(n == 0){
+                document.getElementById("Resultado").innerHTML = "Derrota"
+                document.getElementById("Resultado").style.color = "red"
+                PontuacaoPC.innerText = String(parseInt(PontuacaoPC.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid red"
+                jogada2.style.border = "10px solid green"
+            }
+            else if (n == 1){
+                document.getElementById("Resultado").innerHTML = "Vitória"
+                document.getElementById("Resultado").style.color = "green"
+                PontuacaoPessoa.innerText = String(parseInt(PontuacaoPessoa.innerText) + 1).padStart(2, "0");
+
+                jogada1.style.border = "10px solid green"
+                jogada2.style.border = "10px solid red"
+            }
+            else{
+                document.getElementById("Resultado").innerHTML = "Empate"
+                document.getElementById("Resultado").style.color = "yellow"
+                jogada1.style.border = "10px solid yellow"
+                jogada2.style.border = "10px solid yellow"
+            }
+        }        
+    </script>
+</body>
+</html>

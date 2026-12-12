@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>icones</title>
+    <style>
+        #batata{
+            justify-content: space-between;
+
+        }
+        #lampada{
+            height: 600px;
+            width: 500px;
+        }
+        #interruptor{
+            height: 300px;
+            width: 250px;
+            margin-right: 400px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Icones</h1>
+<div id="batata">
+
+    <img  id="switch" src="icons/icons8-toggle-off-100.png" onclick="SwitchOn();">
+    <img id="lampada" src="icons/icons8-light-off.png">
+    
+</div>
+
+    <script>
+        let son = false;
+
+        function SwitchOn(){
+            if(son == false){
+                /* LampOn(true) */
+                document.getElementById("switch").src = "icons/icons8-toggle-on-100.png"
+                document.getElementById('lampada').src = "icons/icons8-light-on.png"
+            }
+            else{
+                /* LampOn(false) */
+                document.getElementById("switch").src = "icons/icons8-toggle-off-100.png"
+                document.getElementById('lampada').src = "icons/icons8-light-off.png"
+            }
+            son = ! son;
+        }
+
+        /* function LampOn(son){
+            if(son == true){
+                document.getElementById('lampada').src = "icons/icons8-light-on.png"
+            }
+            else{
+                document.getElementById('lampada').src = "icons/icons8-light-off.png"
+            }
+        } */
+    </script>
+</body>
+</html>

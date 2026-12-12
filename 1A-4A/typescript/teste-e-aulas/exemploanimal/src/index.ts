@@ -1,0 +1,1 @@
+import Animal , { Cachorro , Gato } from "./animalll.ts" ; "./gato.ts"; //importação que não é default

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #area{
+            height: 200px;
+            width: 300px;
+            background-color: blue;
+            border: solid black 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: large;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">Avaliação Guiada 2</h1>
+    <button id="botao">Clique aqui</button>
+    <button id="limpar">Resetar</button>
+    <p id="mensagem"></p>
+    <div id="area"></div>
+
+    <script>
+        let botao = document.getElementById("botao")
+        let mensagem = document.getElementById("mensagem")
+        let titulo = document.getElementById("titulo")
+        let area = document.getElementById("area")
+        let limpar = document.getElementById("limpar")
+
+        botao.addEventListener("click", ( ) =>{
+            mensagem.innerText = "teste iniciando"
+        })
+
+        botao.addEventListener("dblclick", () =>[
+            titulo.innerText = "Teste em andamento"
+        ])
+
+        area.addEventListener("mousemove", () =>{
+            area.innerText = "teste pausado"
+            area.style.backgroundColor = "red"
+
+        })
+
+        limpar.addEventListener("click", () =>{
+            area.innerText = "Dados apagados com Sucesso"
+            area.style.backgroundColor = "white"
+        })
+
+        document.addEventListener("keydown", (event) =>{
+            if(event.code = "Space"){
+                area.style.backgroundColor = "white"
+                mensagem.innerText = "Programa Encerrado" 
+                titulo.innerText = "Programa Encerrado" 
+            }
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMC</title>
+</head>
+<body>
+    <h1>calculo do IMC</h1>
+    
+        <label for="altura">sua altura:</label>
+        <input type="number" id="altura">
+        <br>
+        <label for="peso">seu Peso: </label>
+        <input type="number" id="peso">
+        <br><br>
+        <button type="button" onclick="Make()">Calcular IMC</button id='botao' >
+    
+    <img src="img/semaforo.png" alt="" id="semaforo">
+    <p id="resultado"></p>
+    
+    <script>
+
+    function Make() {
+    let altura = (document.getElementById("altura").value);
+    let peso = (document.getElementById("peso").value);
+
+    let IMC = peso / (altura * altura);
+    let luz = 0;
+    let faixaDeRisco = '';
+
+    if (IMC < 17) {
+        faixaDeRisco = "Muito abaixo do peso";
+    } else if (IMC >= 17 && IMC <18.49) {
+        faixaDeRisco = "Abaixo do peso";
+    } else if (IMC >= 18.5 && IMC < 24.99) {
+        faixaDeRisco = "Peso normal";
+    } else if (IMC >= 25 && IMC < 29.99) {
+        faixaDeRisco = "Acima do peso";
+    } else if (IMC >= 30 && IMC < 34.99) {
+        faixaDeRisco = "Obesidade I";
+    } else if (IMC >= 35 && IMC < 39.99) {
+        faixaDeRisco = "Obesidade II (severa)";
+    } else if (IMC > 40) {
+        faixaDeRisco = "Obesidade III (mórbida)";
+    }
+
+    if (IMC < 17) {
+        luz = 1
+    } else if (IMC >= 17 && IMC <18.49) {
+        luz = 2
+    } else if (IMC >= 18.5 && IMC < 24.99) {
+        luz = 3
+    } else if (IMC >= 25 && IMC < 29.99) {
+        luz = 2
+    } else if (IMC >= 30 && IMC < 34.99) {
+        luz = 1
+    } else if (IMC >= 35 && IMC < 39.99) {
+        luz = 1
+    } else if (IMC > 40) {
+        luz =  1
+    }
+
+    document.getElementById("resultado").innerHTML = "Seu IMC é: " + IMC.toFixed(2) + "<br>" + "Faixa de risco: " + faixaDeRisco;
+    
+    if (luz == 1) {
+        document.getElementById("semaforo").src = "img/luz_vermelha.png"
+    } else if (luz == 2) {
+        document.getElementById("semaforo").src = "img/luz_amarela.png";
+    } else {
+        document.getElementById("semaforo").src = "img/luz_verde.png";
+    }
+}
+    </script>
+</body>
+</html>

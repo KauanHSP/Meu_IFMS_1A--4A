@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendendo do DOM</title>
+</head>
+<body>
+    <h1 id="titulo">Olá</h1>
+    <button id="botao1">Clique aqui</button>
+    
+    <button id="botao2">Genio</button>
+
+    <button id="botao3">cor</button>
+    
+    
+
+    <script>
+        const botao1 = document.getElementById('botao1')
+        const botao2 = document.getElementById('botao2')
+        const botao3 = document.getElementById('botao3')
+        
+        botao1.addEventListener('click', ()=>{
+            document.getElementById('titulo').innerText = "seja bem vindo"
+        })
+        botao2.addEventListener('click', ()=>{
+            document.getElementById('titulo').innerText = "Qual o seu desejo"
+        })
+        botao3.addEventListener('click', ()=>{
+            document.getElementById('titulo').innerText = "que cor legal!"
+            document.getElementById('titulo').style.color = "orange"
+        })
+        document.addEventListener('keydown', (event)=>{
+            if(event.key === ' '){
+                document.getElementById('titulo').innerText = "que cor legal!"
+                document.getElementById('titulo').style.color = "purple"
+            }
+        })
+    </script>
+</body>
+</html>

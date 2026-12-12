@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <label for="" id="tab">8 x 7 =</label>
+        <input type="number" id="resposta" onkeypress="verificarResposta(event)">
+        <h3>
+            <img id="imagem" src="" alt="Dê sua resposta"> <label id="resultado"></label> 
+        </h3>
+    
+    <script>
+
+        let num1; 
+        let num2;
+
+        function gerar(){
+
+            num1 = Math.trunc(Math.random() * 10 ) + 1
+            num2 = Math.trunc(Math.random() * 10 ) + 1   
+
+            document.getElementById("tab").innerHTML = num1 + " x " + num2 + " = "
+            document.getElementById("resposta").value = ""
+        }
+
+        function verificarResposta(e) {
+            if (e.key == "Enter"){
+                let r = document.getElementById("resposta").value
+
+                document.getElementById('resultado').innerHTML = `${num1} x ${num2} = ${r}`
+
+                if (r == num1 * num2){
+                    
+                    document.getElementById('resultado').innerHTML += ` CORRETO!`
+                    document.getElementById('resultado').style.color = "green"
+                    document.getElementById('imagem').src = "img/check96.png"
+                    
+                } else {
+                    
+                    document.getElementById('resultado').innerHTML += ` ERRADO!`
+                    document.getElementById('resultado').style.color = "red"
+                    document.getElementById('imagem').src = "img/cross96.png"
+                    
+                }
+                gerar()
+            }
+        }
+
+        gerar()
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario de bordo</title>
+    <style>
+        #mensagem {
+            width: 400px;
+            height: 50px;
+            border: 2px solid black;
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Diario de Bordo</h2>
+
+    <input id="nome" type="text" placeholder="Digite seu nome para começar">
+    <button id="botao">Clique Aqui</button>
+    <div id="mensagem"></div>
+
+    <script>
+        const nomeInput=document.getElementById('nome')
+        const botao= document.getElementById('botao')
+        const msg = document.getElementById('mensagem')
+
+        botao.addEventListener('click', () => {
+            msg.textContent = `${nomeInput.value} Você é com certeza uma pessoa :)`
+            msg.style.color = 'orange'
+        })
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                msg.textContent = `${nomeInput.value} Você é com certeza uma pessoa :)`
+                msg.style.color = 'purple'
+            }
+        })
+        msg.addEventListener('dblclick', (event) => {
+            msg.textContent = `${nomeInput.value}! você deu um duble click eba!`
+            msg.style.backgroundColor = 'red'
+        })
+    </script>
+</body>
+</html>                           
